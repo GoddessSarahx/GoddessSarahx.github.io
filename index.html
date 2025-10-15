@@ -1,0 +1,70 @@
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Links — [Your Name]</title>
+  <style>
+    :root{--bg:#0f1221;--card:#11121a;--accent:#ff2d95;--text:#f7f7fa}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:linear-gradient(180deg,var(--bg),#07070a);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{max-width:520px;width:100%}
+    .card{background:var(--card);border-radius:14px;padding:26px;box-shadow:0 10px 30px rgba(2,2,5,.6)}
+    h1{margin:0 0 6px;font-size:20px}
+    p.lead{margin:0 0 18px;opacity:.9}
+    .warning{background:#2b171f;padding:12px;border-radius:8px;margin-bottom:16px;color:#ffd8e8}
+    .links{display:flex;flex-direction:column;gap:10px}
+    .link-btn{display:block;padding:12px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,.06);text-decoration:none;color:var(--text);font-weight:600}
+    .meta{font-size:13px;opacity:.8;margin-top:12px}
+    .controls{display:flex;gap:8px}
+    .small{font-size:13px;opacity:.9}
+    input[type="password"]{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:transparent;color:var(--text);width:100%}
+    button{padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <h1>Links</h1>
+      <p class="lead">These links may contain adult or third-party content. Click responsibly.</p>
+
+      <div class="warning" id="warning">
+        <strong>Content advisory:</strong> This page may contain explicit or unmoderated links. By continuing you confirm you are 18+ and accept responsibility for following laws and site terms.
+      </div>
+
+      <!-- Optional password gate (not secure; for casual use only) -->
+      <div id="gate" style="margin-bottom:14px">
+        <label class="small">Enter access code (optional):</label>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="pw" type="password" placeholder="Access code"/>
+          <button onclick="checkPW()">Enter</button>
+        </div>
+        <div class="small meta" style="margin-top:8px">If you don't have a code, press "Continue" below to see public links.</div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button onclick="accept()">Continue</button>
+        <a class="small" href="#" onclick="showInfo()">More info</a>
+      </div>
+
+      <div id="links" style="display:none;margin-top:18px">
+        <div class="links">
+          <a class="link-btn" href="https://example.com/safe1" target="_blank" rel="noopener noreferrer">⚠️ NSFW — Example Link 1 <span style="float:right;font-weight:400;opacity:.8">external</span></a>
+          <a class="link-btn" href="https://example.com/safe2" target="_blank" rel="noopener noreferrer">🔞 Adult — Example Link 2 <span style="float:right;font-weight:400;opacity:.8">external</span></a>
+          <a class="link-btn" href="https://example.com/safe3" target="_blank" rel="noopener noreferrer">⭐ Recommended — Example Link 3 <span style="float:right;font-weight:400;opacity:.8">external</span></a>
+        </div>
+        <div class="meta">All external links open in a new tab. We do not host or vet third-party content; use antivirus and common sense.</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const SECRET = "letmein"; // change or remove; not secure!
+  function accept(){ document.getElementById('warning').style.display='none'; document.getElementById('gate').style.display='none'; document.getElementById('links').style.display='block'; }
+  function checkPW(){
+    const v = document.getElementById('pw').value;
+    if(v === SECRET){ accept(); } else { alert('Wrong code — if you were expecting one, contact the owner.'); }
+  }
+  function showInfo(){ alert('This page is a simple link hub. Links are external — we advise adult/age-appropriate viewers only.'); }
+</script>
+</body>
+</html>
